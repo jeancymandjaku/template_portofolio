@@ -18,7 +18,14 @@ module.exports = {
       fontFamily:{
         Outfit:['Outfit', 'sans-serif'],
         Ovo:['Ovo', 'serif'],
-      }
+      },
+      boxShadow:{
+        'custom': '0 4px 6px rgba(0, 0, 0, 0.1)',
+      },
+      gridTemplateColumns: {
+        '4': 'repeat(4, minmax(0, 1fr))',
+        'auto': 'repeat(auto-fit, minmax(200px, 1fr))',
+      },
     },
   },
   plugins: [],

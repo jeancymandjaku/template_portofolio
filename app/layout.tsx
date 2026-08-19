@@ -20,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${OutfitFont.className} ${OvoFont.className} h-full antialiased leading-8 overflow-x-hidden`}
+      className={`${OutfitFont.className} ${OvoFont.className} h-full antialiased leading-8 overflow-x-hidden scoll-smooth`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

@@ -6,7 +6,7 @@ const Header = () => {
   return (
     <div className="w-11/12 max-w-3xl text-center mx-auto h-screen flex flex-col items-center justify-center gap-4">
         <div>
-            <Image src={assets.profile_img} alt="Header Background" className="w-32 rounded-full px-6" />
+            <Image src={assets.profile_img} alt="Header Background" className="w-32 rounded-full px-8" />
         </div>
 
          <h3 className="flex gap-2 items-end text-xl md:text-2xl mb-3 font-Ovo">I'am William Mark <Image src={assets.hand_icon} alt="Arrow Icon" className="w-6"/></h3>

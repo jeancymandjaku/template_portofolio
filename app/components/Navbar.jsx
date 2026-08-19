@@ -1,8 +1,11 @@
 import Image from 'next/image'
 import {assets} from "@/assets/assets"
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const Navbar = () => {
+
+    const [isScroll,setIsScroll] = useState(false);
+
    const sideMenuRef = useRef(null);
 
    const openSideMenu = () => {
@@ -13,17 +16,27 @@ const Navbar = () => {
         sideMenuRef.current.style.transform = 'translateX(0)'; // Adjust the value as needed
    }
 
+   useEffect(() => {
+    window.addEventListener('scroll', () => {
+      if(scrollY > 50){
+       setIsScroll(true);
+      } else{
+        setIsScroll(false);
+      }
+    });
+  }, []);
+
   return (
     <>
         <div className="fixed top-0 right-0 w-11/22 translate-y-[80%] -z-40">
             <Image src={assets.header_bg_color} alt="Logo"  className='w-full'/>
         </div>
-        <nav className="w-full fixed px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between z-50">
+        <nav className={`w-full fixed px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between z-50 ${isScroll ? 'bg-white bg-opacity-5 backdrop-blur-lg shadow-sm' : ''}`}>
             <a href="#top">
                 <Image src={assets.logo} alt="Logo"  className='w-28 cursor-pointer mr-14 text-white'/>
             </a>
 
-            <ul className="hidden md:flex items-center gap-6 lg:gap-8 rounded-full px-12 py-3 bg-white shadow-sm bg-opacity-5 backdrop-blur-sm">
+            <ul className={`hidden md:flex items-center gap-6 lg:gap-8 rounded-full px-12 py-3 ${isScroll ? '' : 'bg-white bg-opacity-50 shadow-sm'}`}>
                 <li><a href="#top" className="font-Ovo">Home</a></li>
                 <li><a href="#about" className="font-Ovo">About me</a></li>
                 <li><a href="#services" className="font-Ovo">Services</a></li>
