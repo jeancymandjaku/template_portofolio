@@ -22,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${OutfitFont.className} ${OvoFont.className} h-full antialiased leading-8 overflow-x-hidden scoll-smooth`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col  dark:bg-darkTheme dark:text-white">{children}</body>
     </html>
   );
 }
