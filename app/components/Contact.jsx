@@ -1,6 +1,7 @@
 import { assets } from '@/assets/assets'
 import Image from 'next/image'
-import React, { useState } from 'react'
+import { useState } from 'react'
+import {motion} from "motion/react"
 
 const Contact = () => {
 
@@ -31,31 +32,68 @@ const Contact = () => {
 
 
   return (
-    <div id='contact' className='w-full px-[7%] py-0 scroll-mt-5 bg-[url("/footer-bg-color.png")] bg-no-repeat bg-center bg-[lenght:90%_auto] dark:bg-none'>
-        <h4 className='text-center mb-2 text-lg font-Ovo'>
+    <motion.div 
+    initial={{opacity:0}}
+        whileInView={{opacity:1}}
+        transition={{duration:1}}
+    id='contact' className='w-full px-[7%] py-0 scroll-mt-5 bg-[url("/footer-bg-color.png")] bg-no-repeat bg-center bg-[lenght:90%_auto] dark:bg-none'>
+
+        <motion.h4 
+        initial={{y:-20,opacity:0}}
+        whileInView={{y:0,opacity:1}}
+        transition={{delay:0.3,duration:0.5}}
+        className='text-center mb-2 text-lg font-Ovo'>
             Connect with me
-        </h4>
-        <h2 className='text-center text-5xl font-Ovo'>
+        </motion.h4>
+
+        <motion.h2 
+        initial={{y:-20,opacity:0}}
+        whileInView={{y:0,opacity:1}}
+        transition={{delay:0.3,duration:0.5}}
+        className='text-center text-5xl font-Ovo'>
             Get in touch
-        </h2>
+        </motion.h2>
 
-        <p className='text-center max-w-2xl mx-auto mt-2 mb-6 font-Ovo'>l'd love to hear from you! if you have any questions,comments, or feedback,please use the form below. </p>
+        <motion.p 
+        initial={{opacity:0}}
+        whileInView={{opacity:1}}
+        transition={{delay:0.7,duration:0.5}}
+        className='text-center max-w-2xl mx-auto mt-2 mb-6 font-Ovo'>l'd love to hear from you! if you have any questions,comments, or feedback,please use the form below. </motion.p>
 
-        <form className='max-w-2xl mx-auto' onClick={onSubmit}>
+        <motion.form 
+        initial={{opacity:0}}
+        whileInView={{opacity:1}}
+        transition={{delay:0.9,duration:0.5}}
+        className='max-w-2xl mx-auto' onClick={onSubmit}>
             <div className='grid grid-cols-auto gap-6 mt-5 mb-4'>
-                <input type="text" placeholder='Enter your name' required className='flex p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white' name='name dark:bg-darkHover/30 dark:border-white/90'/>
+                <motion.input 
+                initial={{x:-50,opacity:0}}
+        whileInView={{x:0,opacity:1}}
+        transition={{delay:1.1,duration:0.5}}
+                type="text" placeholder='Enter your name' required className='flex p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white' name='name dark:bg-darkHover/30 dark:border-white/90'/>
 
-                <input type="email" placeholder='Enter your email' required className='flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white' name="email dark:bg-darkHover/30 dark:border-white/90"/>
+                <motion.input 
+                initial={{x:50,opacity:0}}
+        whileInView={{x:0,opacity:1}}
+        transition={{delay:1.1,duration:0.5}}
+                type="email" placeholder='Enter your email' required className='flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white' name="email dark:bg-darkHover/30 dark:border-white/90"/>
 
             </div>
 
-            <textarea rows="6" placeholder='Enter your message' required className='w-full p-4 outline-none border-[0.5px] border-gray-400 rounded-md bg-white mb-3 dark:bg-darkHover/30 dark:border-white/90' name="message"></textarea>
+            <motion.textarea 
+            initial={{y:100,opacity:0}}
+        whileInView={{y:0,opacity:1}}
+        transition={{delay:1.3,duration:0.5}}
+            rows="6" placeholder='Enter your message' required className='w-full p-4 outline-none border-[0.5px] border-gray-400 rounded-md bg-white mb-3 dark:bg-darkHover/30 dark:border-white/90' name="message"></motion.textarea>
 
-            <button className='py-3 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500 dark:bg-transparent dark:border-[0.5px] dark:hover:bg-darkHover' type='submit'>Sublit now <Image src={assets.right_arrow_white} alt='arrow' className='w-4'/> </button>
+            <motion.button 
+            whileHover={{scale:1.05}}
+        transition={{duration:0.3}}
+            className='py-3 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500 dark:bg-transparent dark:border-[0.5px] dark:hover:bg-darkHover' type='submit'>Sublit now <Image src={assets.right_arrow_white} alt='arrow' className='w-4'/> </motion.button>
 
             <p className='mt-4'>{result}</p>
-        </form>
-    </div>
+        </motion.form>
+    </motion.div>
   )
 }
 
